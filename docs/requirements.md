@@ -1,12 +1,12 @@
-# Követelmények
+# Requirements
 
-Kitalált értékek, tanulási célra.
+The values are fictional and for learning purposes only.
 
-| ID | Követelmény | Állapot |
+| ID | Requirement | Status |
 |---|---|---|
-| REQ-001 | Bekapcsolás után a pumpa `IDLE` állapotban van, a beadott mennyiség 0 ml. | kész |
-| REQ-002 | A sebesség 0,1 és 999,0 ml/h között állítható, a két határérték is érvényes. Minden más értéket a pumpa `InvalidRateError` hibával utasít el, és a korábbi beállítás megmarad. | kész, ellenőrizendő |
-| REQ-003 | Az infúzió csak beállított sebességgel indítható. Enélkül `PumpStateError` a válasz, és az állapot nem változik. | kész, ellenőrizendő |
-| REQ-004 | Futás közben a beadott mennyiség a sebesség és az eltelt idő szorzata. | 2. lépés |
-| REQ-005 | A beállított összmennyiség elérésekor a pumpa leáll, és nem ad be többet. | 2. lépés |
-| REQ-006 | Elzáródás jelzésekor a pumpa azonnal leáll és `ALARM` állapotba kerül. Innen csak nyugtázás után indítható újra. | 3. lépés |
+| REQ-001 | After power-on, the pump is in the `IDLE` state and the delivered volume is 0 ml. | done |
+| REQ-002 | The rate can be set between 0.1 and 999.0 ml/h, both limits included. The pump rejects any other value with `InvalidRateError` and keeps the previous setting. | done |
+| REQ-003 | The infusion can only be started when a rate is set. Otherwise the pump responds with `PumpStateError` and its state does not change. | done |
+| REQ-004 | While running, the delivered volume is the rate multiplied by the elapsed time. | step 2 |
+| REQ-005 | When the configured total volume is reached, the pump stops and delivers no more. | step 2 |
+| REQ-006 | When an occlusion is signalled, the pump stops immediately and enters the `ALARM` state. It can only be restarted after the alarm is acknowledged. | step 3 |
