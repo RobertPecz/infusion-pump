@@ -38,7 +38,7 @@ class InfusionPump:
         return self._delivered_ml
 
     def set_rate(self, rate_ml_h: float) -> None:
-        if rate_ml_h < MIN_RATE_ML_H or rate_ml_h >= MAX_RATE_ML_H:
+        if not MIN_RATE_ML_H <= rate_ml_h <= MAX_RATE_ML_H:
             raise InvalidRateError(f"Rate not allowed: {rate_ml_h} ml/h")
         self._rate_ml_h = rate_ml_h
 
