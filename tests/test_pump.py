@@ -63,4 +63,14 @@ def test_start_without_rate_is_rejected() -> None:
     assert pump.rate_ml_h is None
 
 
-# REQ-003: start()
+@pytest.mark.req("REQ-004")
+def test_delivered_ml_elapsed_time() -> None:
+    pump = InfusionPump()
+    rate_ml_h = 500.0
+    pump.set_rate(rate_ml_h)
+    pump.start()
+
+    rate_ml_h: float = 0.5
+    h: float = 3.0
+
+    assert pump.delivered_ml == pytest.approx(1.5)
