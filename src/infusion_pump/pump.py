@@ -54,7 +54,7 @@ class InfusionPump:
 
     def elapse_delivered_ml(self, h: float) -> None:
         if not 0 <= h < math.inf:
-            raise InvalidTimeError("Invalid time setted")
+            raise InvalidTimeError(f"Time not allowed: {h} h")
         if self._state is not PumpState.RUNNING:
             return
         assert self._rate_ml_h is not None
